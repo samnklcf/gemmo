@@ -2,25 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
-html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
-#app { height: 100vh; height: 100dvh; }
-.barre-haut { padding-top: max(0.75rem, env(safe-area-inset-top)); }
-.barre-bas  { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+@font-face { font-family: Jost; font-weight: 400; font-display: swap; src: url(../fonts/jost-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: Jost; font-weight: 500; font-display: swap; src: url(../fonts/jost-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: Jost; font-weight: 600; font-display: swap; src: url(../fonts/jost-latin-600-normal.woff2) format('woff2'); }
 
-@layer components {
-  .bouton-plein  { @apply inline-flex items-center justify-center gap-2 rounded-full bg-bordeaux px-4 py-2.5 text-sm font-semibold text-white active:bg-bordeaux-fonce; }
-  .bouton-fleche { @apply grid h-14 w-14 place-items-center rounded-full bg-bordeaux text-white shadow-md transition active:scale-95 disabled:opacity-25; }
-  .bouton-rond   { @apply grid h-11 w-11 place-items-center rounded-full border border-bordeaux/20 bg-white text-bordeaux active:bg-bordeaux/10 disabled:opacity-25; }
-}
+html, body { height: 100%; height: 100dvh; overflow: hidden; color-scheme: light; }
+[hidden] { display: none !important; }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid #6E0F1F; outline-offset: 2px; }
+header { padding-top: calc(.75rem + env(safe-area-inset-top)); }
+.bas { padding-bottom: calc(.75rem + env(safe-area-inset-bottom)); }
 
-/* Une page du livre */
-.page { background: #fff; overflow: hidden; }
-.page canvas { display: block; width: 100%; height: 100%; }
-.page .feuille { width: 100%; height: 100%; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06), inset 14px 0 22px -18px rgba(0,0,0,.45); }
-#livre { touch-action: none; user-select: none; -webkit-user-select: none; }
+.bouton-rond { @apply w-11 h-11 shrink-0 rounded-full flex items-center justify-center active:bg-bordeaux/10; }
+.bouton-fleche { @apply w-14 h-12 rounded-full bg-black text-white flex items-center justify-center active:bg-bordeaux disabled:opacity-20; }
+.action { @apply h-12 rounded-full flex items-center justify-center gap-2 font-medium active:opacity-70; }
+.action svg { width: 20px; height: 20px; }
 
-#curseur { -webkit-appearance: none; appearance: none; width: 100%; height: 24px; background: transparent; }
-#curseur::-webkit-slider-runnable-track { height: 4px; border-radius: 9px; background: #ead9dc; }
-#curseur::-webkit-slider-thumb { -webkit-appearance: none; height: 20px; width: 20px; margin-top: -8px; border-radius: 50%; background: #7b1e2b; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
-#curseur::-moz-range-track { height: 4px; border-radius: 9px; background: #ead9dc; }
-#curseur::-moz-range-thumb { height: 16px; width: 16px; border-radius: 50%; background: #7b1e2b; border: 3px solid #fff; }
+#cadre { transition: transform .5s; }
+.page { background: #fff; overflow: hidden; box-shadow: 0 0 0 1px rgb(0 0 0 / .08); }
+.page img { width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+.page img:not([src]) { visibility: hidden; }
+
+.panneau { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; }
+.barre { display: flex; align-items: center; justify-content: space-between; padding: calc(.5rem + env(safe-area-inset-top)) 1rem .5rem; }
+#loupe-img.zoome { width: 280%; max-width: none; }
+
+#curseur { -webkit-appearance: none; appearance: none; height: 28px; background: transparent; --avance: 0%; }
+#curseur::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, #6E0F1F var(--avance), #E5D8DA var(--avance)); }
+#curseur::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%; background: #6E0F1F; border: 3px solid #fff; box-shadow: 0 0 0 1px #6E0F1F; }
+#curseur::-moz-range-track { height: 4px; background: #E5D8DA; }
+#curseur::-moz-range-progress { height: 4px; background: #6E0F1F; }
+#curseur::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: #6E0F1F; }

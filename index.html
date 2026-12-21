@@ -3,71 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fbf7f6">
-  <title>Liseuse</title>
+  <title>Charles Bourdette — Catalogue d’exposition</title>
+  <meta name="description" content="Le soleil ne brille que pour ses ambassadeurs. Exposition du 23 décembre 2026 au 9 janvier 2027, Libreville.">
+  <meta name="theme-color" content="#6E0F1F">
+  <!-- Pour l'aperçu WhatsApp, remplacez par l'adresse complète : https://votre-domaine/pages/01.webp -->
+  <meta property="og:title" content="Charles Bourdette — Catalogue d’exposition">
+  <meta property="og:image" content="pages/01.webp">
+  <link rel="preload" as="image" href="pages/01.webp">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="bg-papier text-encre antialiased">
-  <div id="app" class="flex flex-col">
+<body class="bg-papier text-black font-sans">
+<div class="h-full flex flex-col">
 
-    <header class="flex items-center gap-3 px-4 pb-3 barre-haut">
-      <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-bordeaux text-white">
-        <i data-lucide="book-open" class="h-5 w-5"></i>
-      </span>
-      <div class="min-w-0 flex-1">
-        <h1 id="titre" class="truncate font-serif text-lg font-bold leading-tight">Liseuse</h1>
-        <p id="sousTitre" class="text-xs text-neutral-500">Chargement…</p>
-      </div>
-      <a id="telecharger" class="bouton-plein hidden" download>
-        <i data-lucide="download" class="h-4 w-4"></i><span>Télécharger</span>
-      </a>
-    </header>
-
-    <main id="scene" class="relative min-h-0 flex-1 overflow-hidden">
-      <div id="livre" class="absolute inset-0 flex items-center justify-center"></div>
-
-      <div id="chargement" class="absolute inset-0 flex flex-col items-center justify-center gap-3 px-8 text-center">
-        <i data-lucide="loader-circle" class="h-9 w-9 animate-spin text-bordeaux"></i>
-        <p id="progression" class="text-sm text-neutral-600">Ouverture du livre…</p>
-      </div>
-
-      <div id="erreur" class="absolute inset-0 hidden flex-col items-center justify-center gap-3 px-8 text-center">
-        <i data-lucide="file-warning" class="h-10 w-10 text-bordeaux"></i>
-        <p class="font-serif text-lg font-bold">Impossible d’ouvrir le livre</p>
-        <p id="messageErreur" class="max-w-sm text-sm text-neutral-600"></p>
-        <button id="reessayer" class="bouton-plein"><i data-lucide="rotate-cw" class="h-4 w-4"></i>Réessayer</button>
-      </div>
-    </main>
-
-    <footer id="commandes" class="invisible rounded-t-3xl border-t border-bordeaux/10 bg-white px-4 pt-3 shadow-barre barre-bas">
-      <div class="mx-auto max-w-md">
-        <input id="curseur" type="range" min="1" value="1" aria-label="Aller à la page">
-        <div class="mt-2 flex items-center justify-between">
-          <button id="precedent" class="bouton-fleche" aria-label="Page précédente"><i data-lucide="chevron-left" class="h-7 w-7"></i></button>
-          <button id="zoomer" class="bouton-rond" aria-label="Agrandir la page"><i data-lucide="zoom-in" class="h-5 w-5"></i></button>
-          <p class="min-w-[5rem] text-center text-sm font-semibold tabular-nums"><span id="numero">1</span> <span class="text-neutral-400">/ <span id="total">1</span></span></p>
-          <button id="partager" class="bouton-rond" aria-label="Partager"><i data-lucide="share-2" class="h-5 w-5"></i></button>
-          <button id="suivant" class="bouton-fleche" aria-label="Page suivante"><i data-lucide="chevron-right" class="h-7 w-7"></i></button>
-        </div>
-      </div>
-    </footer>
-  </div>
-
-  <div id="zoom" class="fixed inset-0 z-50 hidden flex-col bg-papier">
-    <div class="flex items-center justify-between gap-2 border-b border-bordeaux/10 bg-white px-4 pb-2 barre-haut">
-      <button id="zoomMoins" class="bouton-rond" aria-label="Réduire"><i data-lucide="minus" class="h-5 w-5"></i></button>
-      <span id="zoomNiveau" class="text-sm font-semibold"></span>
-      <button id="zoomPlus" class="bouton-rond" aria-label="Agrandir"><i data-lucide="plus" class="h-5 w-5"></i></button>
-      <button id="zoomFermer" class="bouton-plein ml-auto"><i data-lucide="x" class="h-4 w-4"></i>Fermer</button>
+  <header class="flex items-center gap-3 px-4 py-3 border-b border-bordeaux/15 bg-white">
+    <div class="min-w-0 flex-1">
+      <h1 class="text-base font-semibold text-bordeaux truncate">Charles Bourdette</h1>
+      <p class="text-xs text-black/60 truncate">Le soleil ne brille que pour ses ambassadeurs</p>
     </div>
-    <div id="zoomZone" class="flex-1 overflow-auto p-3"><canvas id="zoomCanvas" class="mx-auto block max-w-none bg-white shadow-lg"></canvas></div>
-  </div>
+    <button id="btn-grille" class="bouton-rond" aria-label="Voir toutes les pages"><i data-lucide="layout-grid"></i></button>
+    <button id="btn-partager" class="bouton-rond" aria-label="Partager"><i data-lucide="share-2"></i></button>
+  </header>
 
-  <div id="info" role="status" class="pointer-events-none fixed left-1/2 top-20 z-[60] hidden -translate-x-1/2 rounded-full bg-encre px-4 py-2 text-sm text-white"></div>
+  <main id="scene" class="relative flex-1 min-h-0 flex items-center justify-center overflow-hidden px-2 py-3">
+    <div id="cadre"></div>
+  </main>
 
-  <script src="vendor/lucide.min.js"></script>
-  <script src="vendor/page-flip.browser.js"></script>
-  <script src="config.js"></script>
-  <script type="module" src="js/app.js"></script>
+  <footer class="bg-white border-t border-bordeaux/15 px-4 pt-3 bas">
+    <div class="max-w-xl mx-auto">
+      <input id="curseur" type="range" min="1" value="1" class="w-full" aria-label="Aller à la page">
+      <div class="flex items-center justify-between mt-2">
+        <button id="btn-prec" class="bouton-fleche" aria-label="Page précédente"><i data-lucide="chevron-left"></i></button>
+        <p id="compteur" class="text-sm font-medium tabular-nums" aria-live="polite"></p>
+        <button id="btn-suiv" class="bouton-fleche" aria-label="Page suivante"><i data-lucide="chevron-right"></i></button>
+      </div>
+      <div class="grid grid-cols-2 gap-3 mt-3">
+        <button id="btn-zoom" class="action border border-black text-black"><i data-lucide="zoom-in"></i>Agrandir</button>
+        <a id="btn-telecharger" href="catalogue.pdf" download="Catalogue-Charles-Bourdette.pdf" class="action bg-bordeaux text-white">
+          <i data-lucide="download"></i>Télécharger</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div id="grille" class="panneau bg-papier" hidden role="dialog" aria-label="Toutes les pages">
+  <div class="barre bg-white text-black"><h2 class="font-semibold text-bordeaux">Toutes les pages</h2>
+    <button class="bouton-rond fermer" aria-label="Fermer"><i data-lucide="x"></i></button></div>
+  <div id="vignettes" class="flex-1 overflow-auto p-3 grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-7 gap-3 content-start"></div>
+</div>
+
+<div id="loupe" class="panneau bg-black" hidden role="dialog" aria-label="Page agrandie">
+  <div class="barre bg-black text-white"><p class="text-sm">Touchez l’image pour zoomer</p>
+    <button class="bouton-rond fermer" aria-label="Fermer"><i data-lucide="x"></i></button></div>
+  <div id="loupe-zone" class="flex-1 overflow-auto flex"><img id="loupe-img" alt="" class="m-auto w-full max-w-3xl"></div>
+</div>
+
+<div id="message" class="fixed left-4 right-4 bottom-40 z-30 mx-auto max-w-sm rounded-lg bg-black text-white text-sm text-center px-4 py-3" hidden role="status"></div>
+
+<script src="vendor/page-flip.browser.js"></script>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
