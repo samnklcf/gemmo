@@ -7,7 +7,7 @@ const cfg = window.LISEUSE;
 const $ = (id) => document.getElementById(id);
 const CLE = "liseuse:" + cfg.fichier;
 
-let pdf, livre, pages = [], courante = 0, ratio = 1.414, taille = "";
+let pdf, livre, pages = [], courante = 0, ratio = 1.414, taille = "", renduId = 0;
 
 lucide.createIcons();
 document.title = cfg.titre;
@@ -95,6 +95,7 @@ function construire() {
 
 function afficher(n) {
   courante = n;
+  const id = ++renduId;
   // Sur grand écran, la couverture seule est recentrée
   const hote = $("livre").firstChild;
   hote.style.transform = livre.getOrientation() === "landscape" && n === 0 ? "translateX(-25%)" : "";
@@ -105,13 +106,25 @@ function afficher(n) {
   $("suivant").disabled = dernierVisible >= pdf.numPages - 1;
   try { localStorage.setItem(CLE, n); } catch {}
 
+  const visibles = [n];
+  if (livre.getOrientation() === "landscape" && n > 0 && n + 1 < pages.length) visibles.push(n + 1);
+
   // On ne dessine que les pages proches : économise la mémoire du téléphone
   pages.forEach((el, i) => {
-    if (Math.abs(i - n) <= 3) dessiner(el, i);
-    else if (el.dataset.etat === "ok") {
+    if (Math.abs(i - n) > 3 && el.dataset.etat === "ok") {
       el.firstChild.replaceChildren();
       delete el.dataset.etat;
     }
+  });
+
+  Promise.all(visibles.map((i) => dessiner(pages[i], i))).then(() => {
+    if (id !== renduId) return;
+    setTimeout(async () => {
+      for (let i = Math.max(0, n - 3); i <= Math.min(pages.length - 1, n + 3); i++) {
+        if (id !== renduId) return;
+        if (!visibles.includes(i)) await dessiner(pages[i], i);
+      }
+    }, 0);
   });
 }
 
