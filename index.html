@@ -38,9 +38,13 @@
       </div>
       <div class="grid grid-cols-2 gap-3 mt-3">
         <button id="btn-zoom" class="action border border-black text-black"><i data-lucide="zoom-in"></i>Agrandir</button>
-        <a id="btn-telecharger" href="https://drive.google.com/file/d/1CjOjgxfMsX0SSR3sKo04AjTGGQKRp7nw/view?usp=sharing" class="action bg-bordeaux text-white">
+        <a id="btn-telecharger" href="https://drive.google.com/uc?export=download&amp;id=1CjOjgxfMsX0SSR3sKo04AjTGGQKRp7nw" target="_blank" rel="noopener" class="action bg-bordeaux text-white">
           <i data-lucide="download"></i>Télécharger</a>
       </div>
+      <button id="btn-collection" class="action w-full mt-3 bg-black text-white" aria-haspopup="dialog">
+        <i data-lucide="sparkles"></i>Créez aussi votre collection</button>
+      <p class="mt-2 text-center text-xs text-black/60">Propulsé par
+        <a href="https://alissaia.com" target="_blank" rel="noopener" class="font-semibold text-bordeaux underline underline-offset-2">Alissa IA</a></p>
     </div>
   </footer>
 </div>
@@ -55,6 +59,20 @@
   <div class="barre bg-black text-white"><p class="text-sm">Touchez l’image pour zoomer</p>
     <button class="bouton-rond fermer" aria-label="Fermer"><i data-lucide="x"></i></button></div>
   <div id="loupe-zone" class="flex-1 overflow-auto flex"><img id="loupe-img" alt="" class="m-auto w-full max-w-3xl"></div>
+</div>
+
+<div id="collection" class="panneau justify-end bg-black/60" hidden role="dialog" aria-modal="true" aria-labelledby="titre-collection">
+  <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full max-w-md mx-auto sm:mb-auto sm:mt-auto px-5 pt-3 bas">
+    <div class="flex items-center justify-between">
+      <h2 id="titre-collection" class="text-lg font-semibold text-bordeaux">Créez votre collection</h2>
+      <button class="bouton-rond fermer" aria-label="Fermer"><i data-lucide="x"></i></button>
+    </div>
+    <p class="text-sm text-black/70 mb-4">Alissa IA met votre catalogue en ligne, comme celui-ci. Écrivez-nous.</p>
+    <a href="https://wa.me/24174570040?text=Bonjour%20Alissa%20IA%2C%20je%20souhaite%20cr%C3%A9er%20ma%20collection%20en%20ligne." target="_blank" rel="noopener" class="action bg-bordeaux text-white">
+      <i data-lucide="message-circle"></i>WhatsApp : +241 74 57 00 40</a>
+    <a href="mailto:contact@alissaia.com?subject=Cr%C3%A9er%20ma%20collection" class="action mt-3 border border-black">
+      <i data-lucide="mail"></i>contact@alissaia.com</a>
+  </div>
 </div>
 
 <div id="message" class="fixed left-4 right-4 bottom-40 z-30 mx-auto max-w-sm rounded-lg bg-black text-white text-sm text-center px-4 py-3" hidden role="status"></div>

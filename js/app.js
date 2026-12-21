@@ -77,7 +77,7 @@
     message.t = setTimeout(() => ($('message').hidden = true), 3500);
   }
 
-  const fermer = () => { $('grille').hidden = $('loupe').hidden = true; };
+  const fermer = () => { $('grille').hidden = $('loupe').hidden = $('collection').hidden = true; };
   document.querySelectorAll('.fermer').forEach((b) => (b.onclick = fermer));
 
   $('btn-suiv').onclick = suivant;
@@ -115,6 +115,9 @@
     if (large && img) { index = Number(img.dataset.page); $('btn-zoom').click(); }
   };
 
+  $('btn-collection').onclick = () => { $('collection').hidden = false; };
+  $('collection').onclick = (e) => { if (e.target === e.currentTarget) fermer(); };
+
   $('btn-partager').onclick = async () => {
     try {
       if (navigator.share) await navigator.share({ title: document.title, url: location.href });
@@ -124,19 +127,9 @@
     }
   };
 
-  $('btn-telecharger').onclick = async (e) => {
-    if (location.protocol === 'file:') return;
-    const lien = e.currentTarget;
-    if (lien.dataset.ok) return;
-    e.preventDefault();
-    const r = await fetch(lien.href, { method: 'HEAD' }).catch(() => null);
-    if (r && r.ok) { lien.dataset.ok = '1'; lien.click(); message('Téléchargement lancé (17 Mo)'); }
-    else message('Le PDF n’est pas disponible pour le moment.');
-  };
-
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape') return fermer();
-    if (!$('grille').hidden || !$('loupe').hidden || e.target.id === 'curseur') return;
+    if (!$('grille').hidden || !$('loupe').hidden || !$('collection').hidden || e.target.id === 'curseur') return;
     if (e.key === 'ArrowRight') suivant();
     if (e.key === 'ArrowLeft') precedent();
   });

@@ -1,10 +1,10 @@
 MISE EN LIGNE
-1. Copiez votre PDF à la racine, sous le nom exact : catalogue.pdf  (il sert au bouton Télécharger)
+1. Le bouton Télécharger pointe vers le fichier Google Drive (lien dans index.html).
 2. Envoyez tout le dossier sur votre hébergement (Nginx, Netlify...). Aucun backend.
 
 TEST EN LOCAL :  python -m http.server 8000   puis http://localhost:8000
 
-SI LE PDF CHANGE (les pages affichées sont des images préparées à partir de lui) :
+SI LE PDF CHANGE : placez-le à la racine sous le nom catalogue.pdf, mettez à jour le fichier sur Drive, puis :
     pip install pymupdf pillow
     python outils/preparer_pages.py
 
