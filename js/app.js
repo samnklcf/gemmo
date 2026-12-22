@@ -9,7 +9,7 @@
   function charger(i) {
     for (let p = i - 2; p <= i + 4; p++) {
       const img = document.querySelector(`#cadre img[data-page="${p}"]`);
-      if (img && !img.src) img.src = `pages/${num(p + 1)}.webp`;
+      if (img && !img.src) img.src = `pages/${num(p + 1)}.webp?v=2`;
     }
   }
 
@@ -88,7 +88,7 @@
   for (let i = 0; i < total; i++) {
     const b = document.createElement('button');
     b.className = 'text-center text-xs text-black/70';
-    b.innerHTML = `<img src="miniatures/${num(i + 1)}.webp" loading="lazy" alt="" class="w-full aspect-square object-contain bg-white border border-black/10 mb-1">${i + 1}`;
+    b.innerHTML = `<img src="miniatures/${num(i + 1)}.webp?v=2" loading="lazy" alt="" class="w-full aspect-square object-contain bg-white border border-black/10 mb-1">${i + 1}`;
     b.onclick = () => { fermer(); aller(i); };
     $('vignettes').appendChild(b);
   }
@@ -96,7 +96,7 @@
 
   $('btn-zoom').onclick = () => {
     // Agrandit la page affichée (à gauche en double page)
-    $('loupe-img').src = `pages/${num(index + 1)}.webp`;
+    $('loupe-img').src = `pages/${num(index + 1)}.webp?v=2`;
     $('loupe-img').alt = `Page ${index + 1}`;
     $('loupe-img').classList.remove('zoome');
     $('loupe').hidden = false;
